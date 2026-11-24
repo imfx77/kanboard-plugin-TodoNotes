@@ -151,7 +151,7 @@ class TodoNotesNotificationsController extends BaseController
         header('Service-Worker-Allowed: /');
 
         echo file_get_contents(
-            __DIR__.'/../Assets/js/service_worker.js'
+            __DIR__ . '/../Assets/js/service_worker.js'
         );
     }
 

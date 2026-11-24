@@ -77,6 +77,6 @@ self.addEventListener('message', function(event) {
     }
 });
 
-self.addEventListener('install', function(event) {
+self.addEventListener('install', function() {
     self.skipWaiting(); // always activate updated SW immediately
 });
