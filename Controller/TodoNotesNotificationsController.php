@@ -145,7 +145,7 @@ class TodoNotesNotificationsController extends BaseController
         }
     }
 
-    public  function GetServiceWorker()
+    public function GetServiceWorker()
     {
         header('Content-Type: application/javascript');
         header('Service-Worker-Allowed: /');
