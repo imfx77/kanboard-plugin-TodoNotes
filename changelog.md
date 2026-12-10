@@ -1,6 +1,12 @@
 # Changelog
 
 
+## v1.1.2
+
+_(most recent changes are listed on top):_  
+* made the route URL for the notifications service worker specific to the TodoNotes plugin
+* fixed serving the service worker through a public method to avoid URL redirection issues
+
 ## v1.1.1
 
 _(most recent changes are listed on top):_  

@@ -3,6 +3,7 @@
 namespace Kanboard\Plugin\TodoNotes;
 
 use Kanboard\Core\Plugin\Base;
+use Kanboard\Core\Security\Role;
 use Kanboard\Core\Translator;
 use Kanboard\Plugin\TodoNotes\Console\NotificationsHeartbeatCommand;
 
@@ -30,7 +31,8 @@ class Plugin extends Base
         $this->route->addRoute('dashboard/:user_id/todonotesSharing/:tab_id', 'TodoNotesController', 'ShowDashboardSharing', 'TodoNotes');
 
         // EXPLICIT ROUTE FOR THE SERVICE WORKER!
-        $this->route->addRoute('notifications/service_worker', 'TodoNotesNotificationsController', 'GetServiceWorker', 'TodoNotes');
+        $this->applicationAccessMap->add('TodoNotesNotificationsController', array('GetServiceWorker'), Role::APP_PUBLIC);
+        $this->route->addRoute('todonotes_notifications/service_worker', 'TodoNotesNotificationsController', 'GetServiceWorker', 'TodoNotes');
 
         // CSS + JS
         $this->hook->on('template:layout:js', array('template' => 'plugins/TodoNotes/Assets/js/shortcuts.js'));
@@ -86,7 +88,7 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '1.1.1';
+        return '1.1.2';
     }
 
     public function getCompatibleVersion()
